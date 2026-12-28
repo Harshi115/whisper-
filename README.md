@@ -1,34 +1,35 @@
-# Whisper Audio Transcription & Sentiment Analysis
+# Whisper Studio
 
-A Streamlit app that transcribes uploaded speech using Whisper and estimates English-language text sentiment with TextBlob.
+A multilingual speech-to-text workspace built with Faster-Whisper, Streamlit and TextBlob.
 
 ## Features
 
-- Upload MP3, WAV, M4A or OGG audio, preview it and start transcription explicitly.
-- Download the resulting transcript as a text file.
-- Display the detected language; show English-language sentiment only when appropriate.
-- Reuse the loaded model between interactions and remove temporary audio files after success or failure.
+- Upload common audio formats or record a clip using the microphone.
+- Transcribe speech in its original language or translate it to English.
+- Review and edit transcripts, see segment timestamps, and export TXT, SRT or WebVTT.
+- Inspect word counts, duration, language and English-language text sentiment.
+- CPU-int8 Tiny Whisper model, cached between requests; temporary files are cleaned up on success and failure.
 
-## Getting started
-
-Install Python and FFmpeg (ensure `ffmpeg` is on your PATH), then run:
+## Run locally
 
 ```bash
-python -m venv .venv
-# Activate: source .venv/bin/activate (macOS/Linux) or .venv\Scripts\activate (Windows)
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The base Whisper model downloads on first use. This repository is a local prototype, not a hosted transcription service. Audio is processed in the running app environment; avoid sending sensitive audio to a public deployment. TextBlob sentiment is a rough text polarity estimate, not an emotion classifier.
+The first transcription downloads the multilingual model. No API key is necessary. Faster-Whisper uses PyAV for decoding rather than requiring the system FFmpeg executable. Use a recording up to 35 MB and eight minutes; results may contain recognition errors.
 
-## Offline helper tests
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-These tests validate temporary-file cleanup on success and failure, audio validation and sentiment thresholds without downloading the model.
+Offline tests simulate model output and validate temporary-file cleanup, subtitle formatting and input limits without downloading model weights.
+
+## Deployment
+
+Use Streamlit Community Cloud: choose this repository, branch `main`, and entry point `app.py`. The Tiny model is chosen for low CPU/memory use; the first run may be slow. The app sends uploaded audio to its host for processing. Use non-sensitive demonstration recordings on public deployments. The temporary file is deleted after processing; results remain in the active session.
 
 ## Author
 
